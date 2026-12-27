@@ -94,7 +94,7 @@ admin:()=>{const c=cur(),s=st(c);return`<div class="in pg tabbed"><div class="ca
  <div class="ad2 ${ui.tab}"><div>${({look,items,info,fbk}[ui.tab])(c)}</div><aside><h3 class="gt">معاينة مباشرة</h3><div class="phone" id="pv">${menu(c)}</div></aside></div></div>`},
 menu:()=>`<div class="cust"><div class="phone" id="pv">${menu(cur())}</div></div>`,
 none:()=>`<div class="in pg"><div class="card empty">${ic('users',38)}<h2>ما في مطعم مربوط بهالحساب</h2><p>إذا إنت صاحب مطعم، تواصل مع Hexa menu.</p></div></div>`,
-login:()=>`<div class="in lg1"><form id="lf"><div class="brand big" dir="ltr"><img src="img/hexa-logo.png" alt="Hexa"><span>menu</span></div><h2>تسجيل الدخول</h2>
+login:()=>`<div class="in lg1"><form id="lf"><div class="brand big" dir="ltr"><img src="img/icon.png?v=6" alt=""><span>Hexa menu</span></div><h2>تسجيل الدخول</h2>
  <div class="grp"><label class="f">الإيميل<input id="lu" type="email" name="username" dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
  <label class="f">كلمة السر<input id="lp" name="password" type="password" dir="ltr" autocomplete="current-password" required></label></div>
  <p class="err" id="le" role="alert"></p><button class="b go">دخول</button></form></div>`};
