@@ -68,3 +68,10 @@ header .ib{background:#fff}
 [data-page=admin] .grp input[dir=ltr]::placeholder{direction:rtl}
 .brand{display:flex;align-items:center;gap:10px;color:#073b45}.brand img{width:38px;height:38px;border-radius:10px;display:block}.brand span{font-size:20px;font-weight:700;line-height:1.2}
 .brand.big{flex-direction:column;gap:12px;margin-bottom:22px}.brand.big img{width:104px;height:104px;border-radius:25px}.brand.big span{font-size:26px}#lf h2{font-size:24px;margin-bottom:4px}
+.brand.big{margin-bottom:18px}.brand.big img{width:92px;height:92px;border-radius:22px;box-shadow:0 10px 24px #073b4533}
+.lc{display:grid;gap:14px;background:#fff;border-radius:28px;padding:26px 20px 22px;box-shadow:0 12px 36px #073b4512}#lf .lc h2{font-size:23px;margin:0 0 6px}
+.lf{display:flex;align-items:center;gap:12px;height:58px;padding-inline:16px;border-radius:17px;background:#f3f6f6;box-shadow:inset 0 0 0 1px #e3eaea;color:#7d8a92;transition:background .15s,box-shadow .15s}.lf>svg{flex:none}
+.lf:focus-within{background:#fff;box-shadow:inset 0 0 0 2px var(--btn);color:var(--btn)}.lf:has(input:not(:placeholder-shown))>svg{color:var(--btn)}
+[data-page=admin] .lf input{flex:1;min-height:0;height:100%;border:0;border-radius:0;background:none;padding:0;outline:0;font-size:17px;color:var(--ink);text-align:right}.lf input::placeholder{color:#7d8a92;opacity:1;direction:rtl}.lf input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #f3f6f6 inset;-webkit-text-fill-color:#1b2135}
+.lf button{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;margin-inline-end:-10px;padding:0;border:0;border-radius:50%;color:#7d8a92}.lf [aria-pressed=true]{color:var(--btn)}
+.lc .b.go{min-height:56px;border-radius:17px;font-size:18px;margin-top:4px}.lc .err{text-align:center}
