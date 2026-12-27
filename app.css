@@ -110,3 +110,7 @@ body[data-page=menu] .mb{padding-bottom:calc(10px + env(safe-area-inset-bottom,0
 .lw{flex:1;position:relative;isolation:isolate}.wm{position:sticky;top:26vh;z-index:-1;height:300px;margin-bottom:-300px;display:grid;place-items:center;pointer-events:none}.wm img{width:min(300px,76%);aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:var(--wo)}
 .wm+#ml .mi{background:color-mix(in srgb,var(--b) 62%,transparent)}.wm+#ml .mi::after{content:none}.t-paper .wm+#ml .mi{background:none}
 .t-paper .wm img{opacity:calc(var(--wo)*.65)}.t-paper .ph .logo{width:56px;height:56px}
+/* items stand out from the page: tinted card, visible edge, darker text; the logo still shows through a little */
+.mi,.wm+#ml .mi{background:color-mix(in srgb,color-mix(in srgb,var(--p) 11%,var(--b)) 86%,transparent);border:1.5px solid color-mix(in srgb,var(--p) 38%,var(--b));box-shadow:0 4px 14px color-mix(in srgb,var(--p) 13%,transparent)}
+.mi::after{content:none}.mi .n b{font-size:17px;font-weight:800}.mi .n small{color:color-mix(in srgb,var(--t) 82%,var(--b))}.mi .ph{background:var(--b)}
+.t-paper .mi,.t-paper .wm+#ml .mi{background:none;box-shadow:none;border:0;border-bottom:2px dotted var(--p)}
