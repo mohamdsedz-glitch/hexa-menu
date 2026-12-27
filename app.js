@@ -27,7 +27,10 @@ const row=x=>({...clean(x.data),id:x.id,n:x.name,e:x.name_en,user:x.slug,mail:x.
 let db=[],sb,role='',ui={view:'login',id:'',tab:'look',lang:'ar',cat:'',q:'',f:'all',dlg:null,s:''},tmpImg='',undo=null,tt;
 // saving: a moment after the last change, new pictures go to storage first and the menu keeps their links
 let last='',timer,busy=false,state='';
-const say=t=>{state=t;const e=$('sv');if(e)e.innerHTML=t==='bad'?'<button data-a="retry">ما انحفظ، جرّب مرة ثانية</button>':t==='wait'?'جارٍ الحفظ...':t==='ok'?ic('ok',16)+'محفوظ':''};
+const SAY={'':['go','حفظ'],wait:['go','جارٍ الحفظ...'],ok:['','محفوظ'],bad:['red','احفظ مرة ثانية']};
+const say=t=>{state=t;const e=$('sv');if(!e||role!=='client')return;const[k,w]=SAY[t],h=`<button class="b ${k}" data-a="save" ${t==='wait'?'aria-disabled="true"':''}>${t==='ok'?ic('ok',18):''}${w}</button>`;if(e.dataset.s!==t||!e.firstChild){const f=e.contains(document.activeElement);e.dataset.s=t;e.innerHTML=h;if(f)e.firstChild.focus()}};
+// the save button: saves now instead of waiting, and says plainly how it went
+async function saveNow(){if(busy)return;clearTimeout(timer);if(snap(cur())===last){say('ok');return toast('كل التعديلات محفوظة')}say('wait');await push();if(state==='bad')toast('ما انحفظ. تأكد من الإنترنت وجرّب مرة ثانية.');else if(state==='ok')toast('انحفظت التعديلات')}
 const snap=c=>JSON.stringify([c.n,c.e,pack(c)]);
 const save=()=>{if(role!=='client'||!cur()||snap(cur())===last)return;say('wait');clearTimeout(timer);timer=setTimeout(push,700)};
 async function store(c,u){const b=await(await fetch(u)).blob(),f=`${c.id}/${uid()}${Date.now().toString(36)}.${b.type==='image/png'?'png':'jpg'}`,{error}=await sb.storage.from('menu').upload(f,b,{contentType:b.type,cacheControl:'31536000'});if(error)throw error;return sb.storage.from('menu').getPublicUrl(f).data.publicUrl}
@@ -118,8 +121,8 @@ const items=c=>`<div class="tt"><h3>${c.cats.length?cnt(sum(c.cats.map(k=>k.item
  <button class="addi" data-a="item" data-c="${k.id}">${ic('plus',20)}إضافة منتج</button></section>`).join('')||`<div class="card empty">${SV(TABS[1][2],38)}<p>ابدأ بإضافة قسم مثل «وجبات»، وبعدها أضف منتجاته.</p><button class="b go" data-a="catg">${ic('plus',20)}إضافة أول قسم</button></div>`}`;
 
 function render(){
- if(PAGE==='admin'){$('acc').innerHTML=role?`<small id="sv" role="status"></small><button class="ib" data-a="acct" aria-label="الحساب">${ic('user')}</button>`:'';document.body.classList.toggle('login',ui.view==='login')}
- $('app').innerHTML=V[ui.view]();fit();if(state)say(state);save()}
+ if(PAGE==='admin'){$('acc').innerHTML=role?`<span id="sv" role="status"></span><button class="ib" data-a="acct" aria-label="الحساب">${ic('user')}</button>`:'';document.body.classList.toggle('login',ui.view==='login')}
+ $('app').innerHTML=V[ui.view]();fit();say(state);save()}
 const pv=()=>{const b=$('pv');if(b){const y=b.scrollTop;b.innerHTML=menu(cur());b.scrollTop=y;fit()}save()};
 // restaurant name: one line on every phone, 18px, smaller only when the name is too long for the space
 function fit(){const e=document.querySelector('.mh strong');if(!e)return;let z=18;e.style.fontSize=z+'px';while(e.scrollWidth>e.clientWidth&&z>12)e.style.fontSize=(z-=.5)+'px'}
@@ -203,7 +206,7 @@ const fn=async b=>{const{data,error}=await sb.functions.invoke('manage-client',{
 const upd=async c=>{const{error}=await sb.rpc('master_update',{cid:c.id,p_name:c.n,p_name_en:c.e,p_active:c.on,p_expires:c.exp});if(error)throw error;Object.assign(db.find(x=>x.id===c.id),c)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('انتسخ')}catch{toast('ما زبط النسخ. اضغط مطوّل على النص وانسخه.')}};
 function qrpng(c){const q=qrcode(0,'M');q.addData(link(c));q.make();const n=q.getModuleCount(),z=Math.floor(1000/(n+8)),k=document.createElement('canvas');k.width=k.height=z*(n+8);const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,k.width,k.width);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+4)*z,(i+4)*z,z,z);const a=document.createElement('a');a.href=k.toDataURL('image/png');a.download='qr-'+c.user+'.png';a.click()}
-const A={peek:()=>{const i=$('lp'),b=i.nextElementSibling,on=i.type==='password';i.type=on?'text':'password';b.innerHTML=ic(on?'hide':'eye');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'إخفاء كلمة السر':'إظهار كلمة السر');i.focus()},link:d=>open('link',d.i),reset:d=>open('reset',d.i),pw:()=>open('pw'),copy:d=>copy(d.v),qr:d=>qrpng(db.find(c=>c.id===d.i)),retry:()=>push(),
+const A={peek:()=>{const i=$('lp'),b=i.nextElementSibling,on=i.type==='password';i.type=on?'text':'password';b.innerHTML=ic(on?'hide':'eye');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'إخفاء كلمة السر':'إظهار كلمة السر');i.focus()},link:d=>open('link',d.i),reset:d=>open('reset',d.i),pw:()=>open('pw'),copy:d=>copy(d.v),qr:d=>qrpng(db.find(c=>c.id===d.i)),save:()=>saveNow(),
  out:async()=>{$('dlg').close();if(role==='client'&&snap(cur())!==last){clearTimeout(timer);await push();if(snap(cur())!==last)return toast('في تعديل ما انحفظ. جرّب مرة ثانية قبل الخروج.')}await sb.auth.signOut();role='';db=[];last=state='';ui.view='login';render()},tab:d=>{ui.tab=d.v;ui.sort='';render();scrollTo(0,0)},add:()=>open('add'),edit:d=>open('edit',d.i),renew:d=>open('renew',d.i),catg:d=>open('catg',d.i),
  acct:()=>open('acct'),flt:d=>{ui.f=d.v;$('flt').innerHTML=chips();$('cls').innerHTML=clients()},sort:d=>{ui.sort=ui.sort===d.i?'':d.i;render()},dn:d=>{const[k,x]=find(d.i);k.items.splice(x+1,0,k.items.splice(x,1)[0]);render()},
  item:d=>cur().cats.length?(ui.to=d.c||'',open('item',d.i)):toast('أضف قسم أول، وبعدها المنتجات.'),close:()=>$('dlg').close(),
