@@ -66,3 +66,5 @@ header .ib{background:#fff}
 #toast{border:0;border-radius:16px;background:#1b2135f2;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(max-width:360px){.ths2{grid-template-columns:1fr 1fr}.a4 button{font-size:13px}}
 [data-page=admin] .grp input[dir=ltr]::placeholder{direction:rtl}
+.brand{display:flex;align-items:center;gap:10px;color:#073b45}.brand img{height:32px;width:auto;display:block}.brand span{font:500 19px/1 Inter,sans-serif;letter-spacing:0;color:#2d6770;border-left:1.5px solid #b6c6c9;padding:3px 0 3px 10px}
+.brand.big{justify-content:center;gap:14px;margin-bottom:20px}.brand.big img{height:58px}.brand.big span{font-size:30px;padding-left:14px}#lf h2{font-size:24px;margin-bottom:4px}

@@ -94,10 +94,10 @@ admin:()=>{const c=cur(),s=st(c);return`<div class="in pg tabbed"><div class="ca
  <div class="ad2 ${ui.tab}"><div>${({look,items,info,fbk}[ui.tab])(c)}</div><aside><h3 class="gt">معاينة مباشرة</h3><div class="phone" id="pv">${menu(c)}</div></aside></div></div>`},
 menu:()=>`<div class="cust"><div class="phone" id="pv">${menu(cur())}</div></div>`,
 none:()=>`<div class="in pg"><div class="card empty">${ic('users',38)}<h2>ما في مطعم مربوط بهالحساب</h2><p>إذا إنت صاحب مطعم، تواصل مع Hexa menu.</p></div></div>`,
-login:()=>`<div class="in lg1"><form id="lf"><div class="mark">${SV(TABS[1][2],38)}</div><h2>${ui.first?'أول دخول للماستر':'أهلاً فيك'}</h2><p class="sub">${ui.first?'اختار كلمة سر، وبيوصلك إيميل تأكيد. افتحه وبعدها سجّل دخول.':'سجّل دخول لتدير المنيو'}</p>
+login:()=>`<div class="in lg1"><form id="lf"><div class="brand big" dir="ltr"><img src="img/hexa-logo.png" alt="Hexa"><span>menu</span></div><h2>تسجيل الدخول</h2>
  <div class="grp"><label class="f">الإيميل<input id="lu" type="email" name="username" dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
- <label class="f">كلمة السر<input id="lp" name="password" type="password" dir="ltr" autocomplete="${ui.first?'new-password':'current-password'}" required ${ui.first?'minlength="10"':''}></label></div>${ui.first?'<p class="gn">10 أحرف على الأقل.</p>':''}
- <p class="err" id="le" role="alert"></p><button class="b go">${ui.first?'إنشاء الحساب':'دخول'}</button><button type="button" class="b tx1" data-a="first">${ui.first?'رجوع لتسجيل الدخول':'أول دخول للماستر'}</button></form></div>`};
+ <label class="f">كلمة السر<input id="lp" name="password" type="password" dir="ltr" autocomplete="current-password" required></label></div>
+ <p class="err" id="le" role="alert"></p><button class="b go">دخول</button></form></div>`};
 const link=c=>new URL('./?'+c.user,location.href.split(/[?#]/)[0]).href;
 
 const warn=c=>c.th!=='paper'&&ratio(c.p,c.b)<1.6?'اللون الرئيسي قريب كثير من الخلفية، والترويسة ممكن ما تبين.':'';
@@ -203,7 +203,7 @@ const fn=async b=>{const{data,error}=await sb.functions.invoke('manage-client',{
 const upd=async c=>{const{error}=await sb.rpc('master_update',{cid:c.id,p_name:c.n,p_name_en:c.e,p_active:c.on,p_expires:c.exp});if(error)throw error;Object.assign(db.find(x=>x.id===c.id),c)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('انتسخ')}catch{toast('ما زبط النسخ. اضغط مطوّل على النص وانسخه.')}};
 function qrpng(c){const q=qrcode(0,'M');q.addData(link(c));q.make();const n=q.getModuleCount(),z=Math.floor(1000/(n+8)),k=document.createElement('canvas');k.width=k.height=z*(n+8);const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,k.width,k.width);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+4)*z,(i+4)*z,z,z);const a=document.createElement('a');a.href=k.toDataURL('image/png');a.download='qr-'+c.user+'.png';a.click()}
-const A={link:d=>open('link',d.i),reset:d=>open('reset',d.i),pw:()=>open('pw'),copy:d=>copy(d.v),qr:d=>qrpng(db.find(c=>c.id===d.i)),retry:()=>push(),first:()=>{ui.first=!ui.first;render()},
+const A={link:d=>open('link',d.i),reset:d=>open('reset',d.i),pw:()=>open('pw'),copy:d=>copy(d.v),qr:d=>qrpng(db.find(c=>c.id===d.i)),retry:()=>push(),
  out:async()=>{$('dlg').close();if(role==='client'&&snap(cur())!==last){clearTimeout(timer);await push();if(snap(cur())!==last)return toast('في تعديل ما انحفظ. جرّب مرة ثانية قبل الخروج.')}await sb.auth.signOut();role='';db=[];last=state='';ui.view='login';render()},tab:d=>{ui.tab=d.v;ui.sort='';render();scrollTo(0,0)},add:()=>open('add'),edit:d=>open('edit',d.i),renew:d=>open('renew',d.i),catg:d=>open('catg',d.i),
  acct:()=>open('acct'),flt:d=>{ui.f=d.v;$('flt').innerHTML=chips();$('cls').innerHTML=clients()},sort:d=>{ui.sort=ui.sort===d.i?'':d.i;render()},dn:d=>{const[k,x]=find(d.i);k.items.splice(x+1,0,k.items.splice(x,1)[0]);render()},
  item:d=>cur().cats.length?(ui.to=d.c||'',open('item',d.i)):toast('أضف قسم أول، وبعدها المنتجات.'),close:()=>$('dlg').close(),
@@ -242,8 +242,7 @@ async function enter(){$('app').innerHTML='<p class="in pg m" style="text-align:
   render()}
  catch(e){console.error(e);$('app').innerHTML='<div class="in" style="padding-block:50px"><p style="margin-bottom:12px">ما قدرت أحمّل البيانات. تأكد من الإنترنت.</p><button class="go" onclick="location.reload()">جرّب مرة ثانية</button></div>'}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();const b=e.target.querySelector('.go'),u=$('lu').value.trim().toLowerCase(),password=$('lp').value,bad=t=>$('le').textContent=t;b.disabled=true;bad('');
- try{if(ui.first){const{error}=await sb.auth.signUp({email:u,password,options:{emailRedirectTo:location.href.split(/[?#]/)[0]}});if(error)bad(error.code==='weak_password'?'كلمة السر ضعيفة، اختار وحدة أطول.':'ما زبط إنشاء الحساب. تأكد من الإيميل وجرّب بعد شوي.');else{ui.first=false;render();toast('وصلك إيميل تأكيد. افتحه، وبعدها سجّل دخول.')}}
-  else{const{error}=await sb.auth.signInWithPassword({email:u,password});if(error)bad(error.code==='email_not_confirmed'?'افتح إيميل التأكيد أول، وبعدها سجّل دخول.':error.code==='invalid_credentials'?'الإيميل أو كلمة السر غلط.':'ما زبط الدخول. تأكد من الإنترنت وجرّب مرة ثانية.');else await enter()}}
+ try{const{error}=await sb.auth.signInWithPassword({email:u,password});if(error)bad(error.code==='email_not_confirmed'?'افتح إيميل التأكيد أول، وبعدها سجّل دخول.':error.code==='invalid_credentials'?'الإيميل أو كلمة السر غلط.':'ما زبط الدخول. تأكد من الإنترنت وجرّب مرة ثانية.');else await enter()}
  finally{b.disabled=false}});
 async function customer(){const slug=decodeURIComponent(location.search.slice(1).split('&')[0].replace(/=$/,'')).toLowerCase(),msg=(a,b='')=>$('app').innerHTML=`<div class="closed" style="min-height:90vh"><h2>${a}</h2><p>${b}</p></div>`;
  if(!/^[a-z0-9][a-z0-9_-]{2,29}$/.test(slug))return msg('Hexa menu','افتح المنيو من رابط المطعم أو من رمز QR.');
