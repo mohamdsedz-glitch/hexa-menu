@@ -107,6 +107,6 @@ header button{border-color:var(--line)}#qr svg{display:block;width:100%;height:a
 body[data-page=menu] main{padding:0;min-height:0}body[data-page=menu] .cust{padding:0}body[data-page=menu] .phone{border:0;border-radius:0;overflow:visible;height:auto;background:none;max-width:760px!important;margin:auto}body[data-page=menu] .phone .menu{border-radius:0;min-height:100vh;min-height:100dvh}
 body[data-page=menu] .mb{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 /* the restaurant's logo, large and faint behind the items; it stays in view while the list scrolls */
-.lw{flex:1;position:relative;isolation:isolate}.wm{position:sticky;top:26vh;z-index:-1;height:300px;margin-bottom:-300px;display:grid;place-items:center;pointer-events:none}.wm img{width:min(300px,76%);aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:.16}
+.lw{flex:1;position:relative;isolation:isolate}.wm{position:sticky;top:26vh;z-index:-1;height:300px;margin-bottom:-300px;display:grid;place-items:center;pointer-events:none}.wm img{width:min(300px,76%);aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:var(--wo)}
 .wm+#ml .mi{background:color-mix(in srgb,var(--b) 62%,transparent)}.wm+#ml .mi::after{content:none}.t-paper .wm+#ml .mi{background:none}
-.t-paper .wm img{opacity:.1}.t-paper .ph .logo{width:56px;height:56px}
+.t-paper .wm img{opacity:calc(var(--wo)*.65)}.t-paper .ph .logo{width:56px;height:56px}
