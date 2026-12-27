@@ -114,7 +114,3 @@ body[data-page=menu] .mb{padding-bottom:calc(10px + env(safe-area-inset-bottom,0
 .mi,.wm+#ml .mi{background:color-mix(in srgb,color-mix(in srgb,var(--p) 11%,var(--b)) 86%,transparent);border:1.5px solid color-mix(in srgb,var(--p) 38%,var(--b));box-shadow:0 4px 14px color-mix(in srgb,var(--p) 13%,transparent)}
 .mi::after{content:none}.mi .n b{font-size:17px;font-weight:800}.mi .n small{color:color-mix(in srgb,var(--t) 82%,var(--b))}.mi .ph{background:var(--b)}
 .t-paper .mi,.t-paper .wm+#ml .mi{background:none;box-shadow:none;border:0;border-bottom:2px dotted var(--p)}
-/* one continuous logo: over the cards' colour, under their text, so it looks the same on a card and beside it */
-.lw{background:var(--b)}.wm{z-index:1}.lw.lt .wm{mix-blend-mode:multiply}
-.mi,.wm+#ml .mi{isolation:auto;background:color-mix(in srgb,var(--p) 9%,var(--b))}.t-paper .mi,.t-paper .wm+#ml .mi{background:none}
-.mi>*,.sh{position:relative;z-index:2}
