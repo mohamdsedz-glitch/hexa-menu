@@ -65,3 +65,4 @@ header .ib{background:#fff}
 .lg1{max-width:440px;min-height:100vh;min-height:100dvh;display:grid;align-content:center;padding-block:32px}#lf{display:grid;gap:12px}.mark{width:84px;height:84px;border-radius:22px;background:var(--btn);color:#fff;display:grid;place-items:center;margin:auto}#lf h2{font-size:30px;text-align:center;font-weight:700}#lf .sub{text-align:center;color:var(--mute);margin:-8px 0 12px}#lf .err:empty{display:none}
 #toast{border:0;border-radius:16px;background:#1b2135f2;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(max-width:360px){.ths2{grid-template-columns:1fr 1fr}.a4 button{font-size:13px}}
+[data-page=admin] .grp input[dir=ltr]::placeholder{direction:rtl}
