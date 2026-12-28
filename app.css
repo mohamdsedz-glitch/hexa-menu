@@ -115,3 +115,4 @@ body[data-page=menu] .mb{padding-bottom:calc(10px + env(safe-area-inset-bottom,0
 .mi::after{content:none}.mi .n b{font-size:17px;font-weight:800}.mi .n small{color:color-mix(in srgb,var(--t) 82%,var(--b))}.mi .ph{background:var(--b)}
 .t-paper .mi,.t-paper .wm+#ml .mi{background:none;box-shadow:none;border:0;border-bottom:2px dotted var(--p)}
 .wm.sq img{border-radius:0;object-fit:contain}.mi .ph.bgl{padding:6px}.mi .ph.bgl>img{object-fit:contain}
+.cats span{color:var(--h)}.cats [aria-pressed=true] span{background:none;color:inherit;width:22px}
