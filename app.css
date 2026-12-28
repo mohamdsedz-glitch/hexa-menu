@@ -135,3 +135,5 @@ body[data-page] dialog.fbd{--ln:color-mix(in srgb,var(--p) 22%,var(--b));--bad:l
 /* the page behind an open window stays still */
 dialog{overscroll-behavior:contain}@media(pointer:coarse){html:has(dialog[open]){overflow:hidden}}
 .stars{display:flex;justify-content:space-between;max-width:340px;width:100%;margin:auto}.stars button{flex:1;display:grid;place-items:center;min-height:56px;padding:0;border:0;color:color-mix(in srgb,var(--p) 45%,var(--b))}.stars .o{color:#e0a100}.stars .o svg{fill:currentColor}
+/* a hairline in the main colour around the banner; pictures and logos fill their box and are never pushed out of it */
+.ban{border:1.5px solid var(--p)}.mi .ph{grid-template:100%/100%}
