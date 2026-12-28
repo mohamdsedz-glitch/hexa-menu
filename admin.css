@@ -83,3 +83,4 @@ header .ib{background:#fff}
 .lo{padding-block:9px;text-align:start}.lo svg{flex:none}.lo b,.lo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lo b{font-weight:600}.lo small{font-size:14px;text-align:right}.li .ch svg{color:#b3bac3}
 .lk{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:var(--soft);color:#0a5f55;font-size:15px;line-height:1.5}.lk svg{flex:none}
 .hd p{white-space:normal}.hd p+p{margin-top:3px}.cy label{align-content:start}
+.cy em{font-style:normal;font-weight:700;font-size:15px;color:var(--btn);margin-top:4px}.tot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--soft);color:#0a5f55;font-size:15px}.tot span{font-weight:600}.tot small{display:block;color:inherit;font-weight:400}.tot b{font-size:22px;white-space:nowrap}
