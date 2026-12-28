@@ -221,6 +221,12 @@ const ty=()=>{if($('ib'))$('ib').hidden=$('ty0').checked};
 const num=s=>parseFloat((cur().country==='sy'?String(s).replace(/[,٬\s]/g,''):String(s)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٫]/,'.'));
 const needPay=()=>{const a=pnum($('da').value),p=pick('pd');return Number.isNaN(a)?{e:'اكتب المبلغ المطلوب كرقم.'}:a&&!p?{e:'اختار: دفع هلأ أو لسا ما دفع.'}:{a,p:p==='1',m:p==='1'?$('dmt').value:''}};
 $('dlg').addEventListener('close',()=>ui.dlg=null);
+// while a window is open only the window moves: a drag it cannot use must not reach the page behind it
+{let x=0,y=0;document.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',e=>{const d=$('dlg');if(!d.open||e.touches.length>1||!e.cancelable||e.target.type==='range')return;
+ const dx=e.touches[0].clientX-x,dy=e.touches[0].clientY-y;if(Math.abs(dx)>Math.abs(dy)&&e.target.closest?.('.ofs'))return;
+ for(let n=d.contains(e.target)?e.target:null;n;n=n===d?null:n.parentElement){if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(dy>0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1))return}
+ e.preventDefault()},{passive:false})}
 $('dlg').addEventListener('submit',async e=>{e.preventDefault();const bt=e.target.querySelector('.go');if(bt.disabled)return;const{kind,id}=ui.dlg,g=i=>$(i)?.value.trim(),bad=t=>{$('er').textContent=t};
  if(kind==='crop'){const k=document.createElement('canvas');k.width=cr.W;k.height=cr.H;paint(k.getContext('2d'));const u=cr.L?k.toDataURL('image/png'):k.toDataURL('image/jpeg',.82);if(cr.L)cur()[cr.to]=u;else{const b=cur().ban.find(b=>b.id===cr.to);if(b)b.img=u;else cur().ban.push({id:uid(),img:u})}const m=cr.L?'انحفظ الشعار':'انحفظت صورة البنر';$('dlg').close();render();return toast(m)}
  if(kind==='fb'){const T=ui.lang==='en';if($('fbr')&&!$('fbr').value)return bad(T?'Choose a branch.':'اختار الفرع.');if(!g('ft'))return bad(T?'Write your message.':'اكتب رسالتك.');if(PAGE!=='menu')return bad('هاي معاينة. الرسائل بتوصل من صفحة المنيو نفسها.');bt.disabled=true;bt.textContent=T?'Sending...':'جارٍ الإرسال...';const im=tmpImg;let p;
