@@ -116,3 +116,4 @@ body[data-page=menu] .mb{padding-bottom:calc(10px + env(safe-area-inset-bottom,0
 .t-paper .mi,.t-paper .wm+#ml .mi{background:none;box-shadow:none;border:0;border-bottom:2px dotted var(--p)}
 .wm.sq img{border-radius:0;object-fit:contain}.mi .ph.bgl{padding:6px}.mi .ph.bgl>img{object-fit:contain}
 .cats span{color:var(--h)}.cats [aria-pressed=true] span{background:none;color:inherit;width:22px}
+.brs{display:grid;gap:10px}.brs a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border-radius:16px;background:color-mix(in srgb,var(--btn) 9%,#fff);color:var(--ink);text-decoration:none}.brs svg{flex:none;color:var(--btn)}.brs b{flex:1;font-size:17px;line-height:1.4}.brs small{color:var(--btn);font-weight:700}
