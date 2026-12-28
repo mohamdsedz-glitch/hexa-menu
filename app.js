@@ -255,10 +255,15 @@ async function enter(){$('app').innerHTML='<p class="in pg m" style="text-align:
 document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();const b=e.target.querySelector('.go'),u=$('lu').value.trim().toLowerCase(),password=$('lp').value,bad=t=>$('le').textContent=t;b.disabled=true;bad('');
  try{const{error}=await sb.auth.signInWithPassword({email:u,password});if(error)bad(error.code==='email_not_confirmed'?'افتح إيميل التأكيد أول، وبعدها سجّل دخول.':error.code==='invalid_credentials'?'الإيميل أو كلمة السر غلط.':'ما زبط الدخول. تأكد من الإنترنت وجرّب مرة ثانية.');else await enter()}
  finally{b.disabled=false}});
+// saved to the home screen, the menu carries the restaurant's own name, logo and colour. The icon itself is set in index.html
+function asApp(c){const add=(t,o)=>document.head.append(Object.assign(document.createElement(t),o));
+ add('meta',{name:'apple-mobile-web-app-title',content:c.n});add('meta',{name:'theme-color',content:c.p});if(c.logo)add('link',{rel:'icon',href:c.logo});
+ if(!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)){const u=location.href.split(/[?#]/)[0],i=API+'/functions/v1/icon?c='+c.user,m={name:c.n,short_name:c.n,lang:'ar',dir:'rtl',id:u+'?'+c.user,start_url:u+'?'+c.user,scope:u,display:'standalone',background_color:c.b,theme_color:c.p,icons:c.logo?['any','maskable'].map(purpose=>({src:i,sizes:'476x476',type:'image/png',purpose})):[]};
+  add('link',{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}))})}}
 async function customer(){const slug=decodeURIComponent(location.search.slice(1).split('&')[0].replace(/=$/,'')).toLowerCase(),msg=(a,b='')=>$('app').innerHTML=`<div class="closed" style="min-height:90vh"><h2>${a}</h2><p>${b}</p></div>`;
  if(!/^[a-z0-9][a-z0-9_-]{2,29}$/.test(slug))return msg('Hexa menu','افتح المنيو من رابط المطعم أو من رمز QR.');
  try{const d=await rpc('get_menu',{p_slug:slug});if(!d)return msg('هالمنيو مش موجود','تأكد من الرابط.');
-  db=[{...clean(d),id:'m',n:str(d.n),e:str(d.e),user:slug,country:d.country==='sy'?'sy':'jo',on:!d.closed,exp:'2999-01-01',v:[],fb:[]}];ui.view='menu';document.title=db[0].n;document.body.style.background=db[0].b;render();
+  db=[{...clean(d),id:'m',n:str(d.n),e:str(d.e),user:slug,country:d.country==='sy'?'sy':'jo',on:!d.closed,exp:'2999-01-01',v:[],fb:[]}];ui.view='menu';document.title=db[0].n;asApp(db[0]);document.body.style.background=db[0].b;render();
   let seen;try{seen=sessionStorage.getItem('v_'+slug);sessionStorage.setItem('v_'+slug,1)}catch{}if(!d.closed&&!seen)rpc('add_visit',{p_slug:slug},{keepalive:true}).catch(()=>{})}
  catch(e){console.error(e);msg('ما قدرت أفتح المنيو','تأكد من الإنترنت.');$('app').querySelector('p').insertAdjacentHTML('afterend','<button class="go" onclick="location.reload()">جرّب مرة ثانية</button>')}}
 if(PAGE==='menu')customer();

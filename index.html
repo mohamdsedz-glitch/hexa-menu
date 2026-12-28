@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المنيو</title>
 <link rel="preconnect" href="https://iwvdqszfpbxlqfvaqfmy.supabase.co" crossorigin>
+<script>
+/* the restaurant's icon has to be in the page before the phone looks for it */
+{const c=location.search.slice(1).split('&')[0].replace(/=$/,'').toLowerCase();if(/^[a-z0-9][a-z0-9_-]{2,29}$/.test(c)){const l=document.createElement('link');l.rel='apple-touch-icon';l.href='https://iwvdqszfpbxlqfvaqfmy.supabase.co/functions/v1/icon?c='+c;document.head.append(l)}}
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=El+Messiri:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@400;500;800&display=swap">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body data-page="menu">
 <main id="app"></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
