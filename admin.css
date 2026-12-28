@@ -94,3 +94,4 @@ header .ib{background:#fff}
 .ofp{flex-direction:column;justify-content:center;padding:14px}.ofp .th{width:100%;height:auto;min-height:120px}.ofp .th img{width:100%;height:auto;max-height:260px;object-fit:contain}
 .empty .b.go svg{color:#fff}
 .fm1{padding:14px 16px;display:grid;gap:10px}.fm1+.fm1{margin-top:12px}.fm2{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fm2 small{margin-inline-start:auto}.fbn{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600}.fm1 p{white-space:pre-line;overflow-wrap:anywhere}.pill.info{background:#e2ecf8;color:#24508a}.fmi{justify-self:start}.fmi img{display:block;width:120px;height:120px;border-radius:14px;object-fit:cover}.fmc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-top:10px;border-top:1px solid var(--line)}
+.avg{margin-bottom:12px}

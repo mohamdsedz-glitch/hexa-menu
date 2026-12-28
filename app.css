@@ -92,7 +92,6 @@ input[type=color]{width:100%;height:48px;padding:3px;border:1px solid var(--line
 .menu .ph .logo{width:64px;height:64px;font-size:28px}.menu .logo:has(img){background:none!important}
 #cv{display:block;margin:auto;max-width:100%;touch-action:none;cursor:grab;border-radius:12px;background:repeating-conic-gradient(#d9dcdc 0 25%,#f5f6f6 0 50%) 0 0/18px 18px}input[type=range]{width:100%;height:44px;accent-color:var(--btn);padding:0!important;border:0!important}
 .closed{min-height:300px;display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
-.stars{display:flex;justify-content:center;direction:ltr}.stars button{border:0;font-size:36px;padding:0 6px;line-height:1.2;color:var(--mute)}.stars .o{color:#e0a100}
 .bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.bl>div{display:grid;gap:4px}.bl .x{aspect-ratio:16/9;border-radius:12px;overflow:hidden;font-size:0}.bl img,.bl .bs{width:100%;height:100%;object-fit:cover;display:block}.bl .bs b{font-size:14px;top:8px;inset-inline-start:8px}
 textarea{font:inherit;color:inherit;width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
 .ics{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}.ics label{display:grid;place-items:center;height:46px;border:1px solid var(--line);border-radius:10px;font-size:22px;position:relative}.ics input{position:absolute;opacity:0}.ics label:has(:checked){background:var(--soft);border:2px solid var(--btn)}.ics label:focus-within{outline:3px solid var(--btn)}
@@ -135,3 +134,4 @@ body[data-page] dialog.fbd{--ln:color-mix(in srgb,var(--p) 22%,var(--b));--bad:l
 .fbd .go,[data-page=admin] .fbd .go{width:100%;min-height:58px;border:0;border-radius:20px;background:var(--p);color:var(--pt);font:800 19px var(--f)}.fbd .go:disabled{opacity:.7}.fbd .err{font-size:16px;font-weight:600}
 /* the page behind an open window stays still */
 dialog{overscroll-behavior:contain}@media(pointer:coarse){html:has(dialog[open]){overflow:hidden}}
+.stars{display:flex;justify-content:space-between;max-width:340px;width:100%;margin:auto}.stars button{flex:1;display:grid;place-items:center;min-height:56px;padding:0;border:0;color:color-mix(in srgb,var(--p) 45%,var(--b))}.stars .o{color:#e0a100}.stars .o svg{fill:currentColor}
